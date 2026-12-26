@@ -115,7 +115,7 @@ a.in{color:#c8ff00}
 .more li{padding:12px;border:1px solid #2c3150}
 .more li:hover{border-color:var(--c);box-shadow:0 0 18px rgba(200,255,0,.3)}
 .more b{display:block;font-size:17px;color:var(--c);margin-bottom:2px}
-#more{--c:#ffb000}
+#more{--c:#ffb000}.more li.wide{grid-column:1/-1}
 .soon{display:inline-block;margin-top:24px;padding:13px 22px;border:1px dashed var(--c);color:var(--c);letter-spacing:.1em;text-transform:uppercase;font-size:14px}
 @media (max-width:820px){.more{font-size:12px;gap:8px}.more li{padding:9px}.more b{font-size:14px}}
 
@@ -216,6 +216,7 @@ a.in{color:#c8ff00}
       <li><b>Cloud systems</b>Your data, wherever you are</li>
       <li><b>Automation</b>Let the repeat work do itself</li>
       <li><b>Dashboards</b>Your numbers at a glance</li>
+      <li class="wide"><b>Events</b>Oneprcent Events, our own project</li>
     </ul>
   </div>
 </section>
@@ -232,7 +233,8 @@ a.in{color:#c8ff00}
       <button type="button" aria-pressed="false">A website</button>
       <button type="button" aria-pressed="false">Something else</button>
     </div>
-    <span class="soon">Contact details coming soon</span>
+    <a class="btn" id="mail" href="mailto:support@ekatvaventures.in?subject=Custom%20software">Email us</a>
+    <p><a class="in" href="mailto:support@ekatvaventures.in">support@ekatvaventures.in</a></p>
     <footer>&copy; 2026 Ekatva Ventures, New Delhi, India</footer>
   </div>
 </section>
@@ -402,6 +404,7 @@ a.in{color:#c8ff00}
   var bs=[].slice.call(document.getElementById('need').children);
   bs.forEach(function(b){b.onclick=function(){
     bs.forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+    document.getElementById('mail').href='mailto:support@ekatvaventures.in?subject='+encodeURIComponent(b.textContent);
   }});
 })();
 </script>
